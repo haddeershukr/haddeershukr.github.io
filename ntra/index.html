@@ -42,6 +42,24 @@ button{font:inherit;color:inherit;cursor:pointer}
 .browser .bar span{margin:0 auto;padding:4px 12px;border-radius:7px;background:#fff;font:500 10.5px var(--f-mono);color:var(--ink-3);letter-spacing:.04em}
 .browser .vp{position:relative}
 
+
+/* chapters + progress (consistent with the other case studies) */
+.pill{cursor:pointer}
+.topbar{position:fixed;left:0;right:0;top:0;height:2px;z-index:60;pointer-events:none}
+.topbar b{display:block;height:100%;background:var(--green);transform:scaleX(0);transform-origin:left}
+.sheet{position:fixed;inset:0;z-index:90;background:#121329;color:var(--on-dark);padding:28px clamp(20px,5vw,72px);overflow:auto;animation:sheetIn .3s var(--ease)}
+.sheet[hidden]{display:none}
+@keyframes sheetIn{from{opacity:0}to{opacity:1}}
+.sheet-in{max-width:var(--wrap);margin:0 auto;display:grid;gap:28px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet-head span{font:500 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.sheet ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px}
+.sheet a{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line-dark);color:inherit;text-decoration:none;font:400 28px/1.1 var(--f-serif)}
+.sheet a b{font:500 11px var(--f-mono);color:var(--green);min-width:24px}
+.sheet a:hover,.sheet a.is-cur{color:var(--green)}
+.sheet a.is-cur:after{content:"You are here";margin-left:auto;align-self:center;font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75;white-space:nowrap}
+.sheet a:focus-visible,.pill:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
 /* HUD */
 .hud{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;display:flex;justify-content:space-between;pointer-events:none}
 .pill{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px;border-radius:999px;background:rgba(18,19,41,.86);backdrop-filter:blur(10px);color:var(--on-dark);border:1px solid var(--line-dark);font:500 11.5px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
@@ -244,9 +262,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 </head>
 <body>
 
+<div class="topbar" aria-hidden="true"><b></b></div>
+<div class="sheet" id="chapters" role="dialog" aria-modal="true" aria-label="Chapters" hidden><div class="sheet-in"><div class="sheet-head"><span>Chapters</span><button class="pill" type="button" id="sheetClose">Close</button></div><ol id="sheetList"></ol></div></div>
 <nav class="hud" aria-label="Case study navigation">
   <a class="pill" href="../index.html#work">← Portfolio</a>
-  <a class="pill" href="#top" id="hudSec" aria-label="Back to top"><b>01</b><span>Cover</span></a>
+  <button class="pill" type="button" id="hudSec" aria-haspopup="dialog" aria-controls="chapters" aria-label="Open chapters"><b>01</b><span>Cover</span></button>
 </nav>
 
 <main id="top">
@@ -416,6 +436,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   const hud=document.getElementById('hudSec');
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)hud.innerHTML=`<b>${e.target.dataset.sec}</b><span>${e.target.dataset.name}</span>`}),{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('[data-sec]').forEach(s=>io2.observe(s));
+
+  /* progress bar + chapters sheet */
+  const secs=[...document.querySelectorAll('[data-sec]')];secs.forEach(sc=>{if(!sc.id)sc.id='ch-'+sc.dataset.sec});
+  const bar=document.querySelector('.topbar b');
+  const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const sheet=document.getElementById('chapters'),list=document.getElementById('sheetList');
+  list.innerHTML=secs.map(sc=>`<li><a href="#${sc.id}"><b>${sc.dataset.sec}</b>${sc.dataset.name}</a></li>`).join('');
+  const openSheet=()=>{const cur=hud.querySelector('b')?.textContent;list.querySelectorAll('a').forEach(a=>{const on=a.querySelector('b').textContent===cur;a.classList.toggle('is-cur',on);on?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current')});sheet.hidden=false;hud.setAttribute('aria-expanded','true');(list.querySelector('.is-cur')||list.querySelector('a')).focus()};
+  const closeSheet=()=>{sheet.hidden=true;hud.setAttribute('aria-expanded','false');hud.focus()};
+  hud.addEventListener('click',openSheet);
+  document.getElementById('sheetClose').addEventListener('click',closeSheet);
+  list.addEventListener('click',e=>{if(e.target.closest('a')){sheet.hidden=true;hud.setAttribute('aria-expanded','false')}});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)closeSheet()});
 
   /* before / after */
   const stage=document.getElementById('stage');
