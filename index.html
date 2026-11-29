@@ -921,6 +921,38 @@
     .hero-canvas.intro-running .intro-skip{opacity:1}
     .intro-skip:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
 
+    /* ===== Phase 3 · proof-based skills + designed-for strip ===== */
+    .designed-for{width:min(1120px,calc(100% - 72px));margin:0 auto;padding:46px 0 10px;display:flex;align-items:center;gap:28px 40px;flex-wrap:wrap;border-bottom:1px solid #e3e5e2}
+    .designed-for p{margin:0;color:#6b7378;font:600 13px/1.3 var(--sans)}
+    .designed-for ul{display:flex;flex-wrap:wrap;gap:14px 40px;margin:0;padding:0 0 36px;list-style:none;flex:1;justify-content:space-between}
+    .designed-for p{padding-bottom:36px}
+    .designed-for li{color:#2a2f31;font:700 clamp(17px,1.8vw,22px)/1 var(--sans);letter-spacing:-.03em;opacity:.72;transition:opacity var(--dur-fast) var(--ease-out),color var(--dur-fast) var(--ease-out)}
+    .designed-for li:hover{opacity:1;color:var(--mark)}
+    .proof-list{border-top:1px solid #dfe2df}
+    .proof-row{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;padding:38px 0;border-bottom:1px solid #dfe2df;align-items:start}
+    .proof-row h3{display:flex;gap:14px;align-items:baseline;margin:0;color:#151817;font:650 clamp(23px,2.2vw,30px)/1.1 var(--sans);letter-spacing:-.035em}
+    .proof-num{color:var(--mark);font:700 13px/1 var(--sans);letter-spacing:0}
+    .proof-what p{margin:0 0 18px;color:#3c4448;font:500 17px/1.55 var(--sans);max-width:46ch}
+    .proof-tags{display:flex;flex-wrap:wrap;gap:8px}
+    .proof-tags span{padding:7px 12px;border:1px solid #d7dcdc;border-radius:999px;color:#4a5357;font:600 13px/1 var(--sans);background:rgba(255,255,255,.7)}
+    .proof-seen{display:grid;gap:8px}
+    .proof-seen small{color:#7a8287;font:600 12px/1 var(--sans);margin-bottom:4px}
+    .proof-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:10px 14px;border:1px solid #dfe3e2;border-radius:14px;background:#fff;color:#151817;text-align:left;text-decoration:none;font:inherit;transition:border-color var(--dur-fast) var(--ease-out),transform var(--dur-mid) var(--ease-spring),box-shadow var(--dur-mid) var(--ease-out)}
+    .proof-link span{display:grid;gap:3px}
+    .proof-link strong{font:650 15px/1.2 var(--sans)}
+    .proof-link small{color:#6b7378;font:500 13px/1.3 var(--sans)}
+    .proof-link svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--dur-mid) var(--ease-spring)}
+    .proof-link:hover{border-color:var(--mark);transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,24,40,.08)}
+    .proof-link:hover svg{transform:translate(2px,-2px);color:var(--mark)}
+    .proof-link:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+    .proof-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:30px 0 0;color:#3c4448;font:600 14px/1 var(--sans)}
+    .proof-tools small{color:#7a8287;font:600 12px/1 var(--sans);margin-right:6px}
+    .motion-ready .proof-row{opacity:0;translate:0 22px;transition:opacity .6s var(--ease-out) calc(var(--i)*90ms),translate .7s var(--ease-out) calc(var(--i)*90ms)}
+    .motion-ready .proof-row.in{opacity:1;translate:0 0}
+    @media(max-width:900px){.proof-row{grid-template-columns:1fr;gap:16px;padding:30px 0}.proof-seen{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}.proof-seen small{grid-column:1/-1}}
+    @media(max-width:600px){.designed-for{width:calc(100% - 40px);padding-top:34px}.designed-for ul{gap:12px 24px;justify-content:flex-start;padding-bottom:28px}.designed-for p{padding-bottom:0;width:100%}.proof-what p{font-size:16px}}
+    @media(prefers-reduced-motion:reduce){.motion-ready .proof-row{opacity:1;translate:none;transition:none}.proof-link,.proof-link svg{transition:none}}
+
   </style>
 </head>
 <body>
@@ -975,8 +1007,8 @@
         </div>
         <nav class="canvas-toolbar" aria-label="Portfolio links">
           <span class="dock-progress" aria-hidden="true"><i></i></span><a class="canvas-tool tool-selected" href="#top" data-dock="top" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg></a>
-          <a class="canvas-tool" href="#skills" data-dock="skills" aria-label="What I bring" title="What I bring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.6-3.2 3-5 7-5s6.4 1.8 7 5"/></svg></a>
-          <a class="canvas-tool" href="#work" data-dock="work" aria-label="My work" title="My work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></a><a class="canvas-tool" href="#process" data-dock="process" aria-label="How I work" title="How I work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></a><a class="canvas-tool" href="#contact" data-dock="contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></a>
+          <a class="canvas-tool" href="#work" data-dock="work" aria-label="My work" title="My work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></svg></a>
+          <a class="canvas-tool" href="#skills" data-dock="skills" aria-label="What I bring" title="What I bring"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3"/><path d="M5 20c.6-3.2 3-5 7-5s6.4 1.8 7 5"/></svg></a><a class="canvas-tool" href="#process" data-dock="process" aria-label="How I work" title="How I work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg></a><a class="canvas-tool" href="#contact" data-dock="contact" aria-label="Contact" title="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></a>
           <span class="toolbar-divider" aria-hidden="true"></span>
           <a class="canvas-tool" href="assets/Haddeer-Shukr-CV.pdf" download="Haddeer-Shukr-CV.pdf" aria-label="Download CV" title="Download CV"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg></a>
           <a class="canvas-tool tool-text" href="https://www.linkedin.com/in/haddeer-hassanin-638685194/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn">in</a>
@@ -985,30 +1017,9 @@
       </div>
     </section>
 
-    <section class="shell what-bring" id="skills" aria-labelledby="skills-title">
-      <div class="skills-heading">
-        <h2 id="skills-title">What I <span>Bring!</span></h2>
-        <p>Curious by nature. Analytical in thinking. Creative in execution.</p>
-      </div>
-      <div class="skills-grid">
-        <article class="bring-card cap-ux" style="--reveal-order:0">
-          <h3><span class="skill-number">01</span><span>UX / Product Design</span></h3>
-          <div class="skill-tags"><span>User Flows</span><span>Information Architecture</span><span>Wireframing</span><span>Interaction Design</span><span>Usability Testing</span><span>Prototyping</span><span>Design Systems</span><span>AI-assisted Prototyping</span><span>Design QA</span></div>
-        </article>
-        <article class="bring-card cap-tools" style="--reveal-order:1">
-          <h3><span class="skill-number">02</span><span>Tools</span></h3>
-          <div class="tool-group"><small>Design</small><div class="skill-tags"><span>Figma</span><span>Photoshop</span><span>Illustrator</span></div></div>
-          <div class="tool-group"><small>Build with AI</small><div class="skill-tags"><span>Claude Code</span><span>Codex</span><span>Supabase</span><span>GitHub Pages</span></div></div>
-        </article>
-        <article class="bring-card cap-visual" style="--reveal-order:2">
-          <h3><span class="skill-number">03</span><span>Visual Design</span></h3>
-          <div class="skill-tags"><span>Visual Storytelling</span><span>Visual Hierarchy</span><span>Typography</span></div>
-        </article>
-        <article class="bring-card cap-research" style="--reveal-order:3">
-          <h3><span class="skill-number">04</span><span>Research &amp; Thinking</span></h3>
-          <div class="skill-tags"><span>UX Research</span><span>Problem Framing</span><span>Systems Thinking</span><span>Critical Thinking</span><span>Pattern Recognition</span></div>
-        </article>
-      </div>
+    <section class="designed-for" aria-label="Teams I have designed for">
+      <p>Designed for teams at</p>
+      <ul><li>NTRA</li><li>MS El Brancy Group</li><li>Impact for Information Technology</li></ul>
     </section>
 
     <section class="selected-work" id="work" aria-labelledby="work-title">
@@ -1050,6 +1061,31 @@
       </dialog>
     </section>
 
+
+    <section class="shell what-bring" id="skills" aria-labelledby="skills-title">
+      <div class="skills-heading">
+        <h2 id="skills-title">What I <span>Bring!</span></h2>
+        <p>Every skill here points to a project you can open.</p>
+      </div>
+      <div class="proof-list">
+        <article class="proof-row" style="--i:0">
+          <h3><span class="proof-num">01</span>Product &amp; UX design</h3>
+          <div class="proof-what"><p>Turning flows with many screens and roles into something people can move through.</p><div class="proof-tags"><span>User Flows</span><span>Information Architecture</span><span>Wireframing</span><span>Interaction Design</span><span>Prototyping</span><span>Usability Testing</span></div></div>
+          <div class="proof-seen"><small>See it in</small><a class="proof-link" href="crm/index.html"><span><strong>MS Group CRM</strong><small>20 modules · 7 roles</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="proof-link" href="ntra/index.html"><span><strong>NTRA Call Center</strong><small>Call, ticket and history in one place</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><button class="proof-link" type="button" data-open="impact"><span><strong>Impact</strong><small>Mobile work system</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></button></div>
+        </article>
+        <article class="proof-row" style="--i:1">
+          <h3><span class="proof-num">02</span>Visual design &amp; systems</h3>
+          <div class="proof-what"><p>Type, hierarchy and components that make every screen feel like one product.</p><div class="proof-tags"><span>Design Systems</span><span>Visual Hierarchy</span><span>Typography</span><span>Visual Storytelling</span></div></div>
+          <div class="proof-seen"><small>See it in</small><button class="proof-link" type="button" data-open="impact"><span><strong>Impact</strong><small>Design system</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></button><a class="proof-link" href="ms-group/index.html"><span><strong>MS El Brancy Group</strong><small>Live B2B export website</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+        </article>
+        <article class="proof-row" style="--i:2">
+          <h3><span class="proof-num">03</span>Research &amp; thinking</h3>
+          <div class="proof-what"><p>Starting from the real problem before drawing the first screen.</p><div class="proof-tags"><span>UX Research</span><span>Problem Framing</span><span>Systems Thinking</span><span>Critical Thinking</span><span>Pattern Recognition</span></div></div>
+          <div class="proof-seen"><small>See it in</small><a class="proof-link" href="ntra/index.html"><span><strong>NTRA Call Center</strong><small>Problem framing</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a><a class="proof-link" href="crm/index.html"><span><strong>MS Group CRM</strong><small>Systems thinking</small></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a></div>
+        </article>
+      </div>
+      <p class="proof-tools"><small>Daily tools</small><span>Figma</span><span>Photoshop</span><span>Illustrator</span><span>Claude Code</span><span>Codex</span><span>Supabase</span><span>GitHub Pages</span></p>
+    </section>
 
     <section class="cl-wrap build rv" aria-labelledby="build-title">
       <div>
@@ -1415,7 +1451,7 @@
       const dock=document.querySelector('.canvas-toolbar');if(!dock)return;
       const items=[...dock.querySelectorAll('[data-dock]')];
       const bar=dock.querySelector('.dock-progress i');
-      const map=[['top','.hero'],['skills','#skills'],['work','#work'],['work','.build'],['process','#process'],['process','#beyond'],['contact','#contact']]
+      const map=[['top','.hero'],['work','#work'],['skills','#skills'],['skills','.build'],['process','#process'],['process','#beyond'],['contact','#contact']]
         .map(([key,sel])=>[key,document.querySelector(sel)]).filter(([,el])=>el);
       const foot=document.querySelector('.site-foot');
       let current='top',ticking=false;
@@ -1493,6 +1529,13 @@
         await wait(500);if(done)return;
         place(gx+60,gy+90,500);await wait(250);ghost.classList.remove('is-on');await wait(400);finish();
       })();
+    })();
+
+    /* ===== Phase 3 · proof rows ===== */
+    (()=>{
+      const rows=[...document.querySelectorAll('.proof-row')];
+      if('IntersectionObserver' in window){const proofObserver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');proofObserver.unobserve(e.target)}}),{threshold:.2});rows.forEach(r=>proofObserver.observe(r));}else rows.forEach(r=>r.classList.add('in'));
+      document.querySelectorAll('[data-open="impact"]').forEach(b=>b.addEventListener('click',()=>document.querySelector('.folder-impact')?.click()));
     })();
 </script>
 </body>
