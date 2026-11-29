@@ -135,6 +135,7 @@ figcaption.cap b{font:500 10.5px var(--f-mono);letter-spacing:.12em;text-transfo
 .sheet a{display:flex;gap:16px;align-items:baseline;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line-dark);font-family:var(--f-display);font-size:26px;line-height:1.1}
 .sheet a b{font:500 11px var(--f-mono);color:var(--lime);min-width:24px}
 .sheet a:hover{color:var(--lime)}
+.sheet a.is-cur{color:var(--lime)}.sheet a.is-cur:after{content:"You are here";margin-left:auto;align-self:center;font:500 10px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75;white-space:nowrap}
 
 /* 01 cover */
 .cover{min-height:min(980px,96svh);display:flex;overflow:hidden;background:var(--night);color:var(--on-dark)}
@@ -1060,7 +1061,7 @@ function Chrome({exp,setExp}){
       <button class="pill-btn keep" onClick=${()=>setExp(!exp)} aria-pressed=${exp} title="Hide interface for clean screenshots">${exp?'Show UI':'Export view'}</button>
     </div>
     ${open?html`<div class="sheet" role="dialog" aria-label="Chapters"><div class="wrap"><div style=${{display:'flex',justifyContent:'space-between',alignItems:'center'}}><span class="mono" style=${{color:'var(--lime)'}}>20 chapters</span><button class="pill-btn" onClick=${()=>setOpen(false)}>Close</button></div>
-      <ol>${SECTIONS.map(([id,l],k)=>html`<li key=${id}><a href=${'#'+id} onClick=${()=>setOpen(false)}><b>${String(k+1).padStart(2,'0')}</b>${l}</a></li>`)}</ol></div></div>`:null}
+      <ol>${SECTIONS.map(([id,l],k)=>html`<li key=${id}><a href=${'#'+id} class=${id===cur?'is-cur':''} aria-current=${id===cur?'location':null} onClick=${()=>setOpen(false)}><b>${String(k+1).padStart(2,'0')}</b>${l}</a></li>`)}</ol></div></div>`:null}
   <//>`
 }
 
