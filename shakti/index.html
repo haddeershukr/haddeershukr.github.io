@@ -140,6 +140,8 @@
   body.sent .thanks{display:block}
   body.sent form,body.sent .progress{display:none}
 
+  .senderr{margin:0 24px;background:var(--error-bg);border:1px solid #FECDCA;color:var(--error);border-radius:12px;padding:12px 14px;font-size:14px}
+  .senderr[hidden]{display:none}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -162,12 +164,10 @@
       <div class="bar" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
     </div>
 
-    <form id="qform" action="https://formsubmit.co/haddeershukr@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+    <form id="qform" action="https://formsubmit.co/ajax/haddeershukr@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Shakti Agro Food: questionnaire answers">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" id="nextUrl" value="">
-      <input type="hidden" name="_autoresponse" value="Thank you! We have received your answers for your enquiry &amp; sales platform and will get back to you with the next steps shortly.">
       <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <!-- STEP 1 -->
@@ -555,24 +555,13 @@
       <!-- STEP 9 -->
       <section class="step" data-title="Files & review">
         <h2>Files &amp; final check</h2>
-        <p class="lead">Upload what you have now. Anything missing can be sent later by email or WhatsApp.</p>
+        <p class="lead">Share what you have now. Anything missing can be sent later.</p>
 
+        <div class="note"><b style="color:var(--ink)">Files we'll need</b><br>Logo (SVG or high-resolution PNG) · Product list with name, category, origin, grades, packaging and minimum order (any format) · Product photos · Terms &amp; privacy policy text</div>
         <div class="field">
-          <span style="display:block;font-weight:600;margin-bottom:8px">Logo <span class="opt">(SVG or high-resolution PNG)</span></span>
-          <label class="drop"><input type="file" name="Logo" accept=".svg,.png,.jpg,.jpeg,.pdf,.ai,.eps"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">SVG, PNG, PDF or AI</span><span class="files"></span></span></label>
-        </div>
-        <div class="field">
-          <span style="display:block;font-weight:600;margin-bottom:8px">Product list <span class="opt">(any format is fine)</span></span>
-          <label class="drop"><input type="file" name="Product list" accept=".xlsx,.xls,.csv,.pdf,.doc,.docx"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">Excel, CSV, PDF or Word. Include name, category, origin, grades, packaging and minimum order.</span><span class="files"></span></span></label>
-        </div>
-        <div class="field">
-          <span style="display:block;font-weight:600;margin-bottom:8px">Terms &amp; privacy policy text <span class="opt">(shown next to the consent checkbox)</span></span>
-          <label class="drop"><input type="file" name="Terms and privacy" accept=".pdf,.doc,.docx,.txt"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">PDF, Word or text</span><span class="files"></span></span></label>
-        </div>
-        <div class="field">
-          <label for="f-link">Link for product photos or large files <span class="opt">(optional)</span></label>
+          <label for="f-link">Link to your files <span class="opt">(optional)</span></label>
           <input id="f-link" type="url" name="9.1 Files link" inputmode="url" placeholder="Google Drive, Dropbox or WeTransfer link">
-          <span class="hint" style="margin-top:6px">Uploads above are limited to about 10 MB in total, so please share photos as a link.</span>
+          <span class="hint" style="margin-top:6px">Or email them to <a href="mailto:haddeershukr@gmail.com">haddeershukr@gmail.com</a> whenever they're ready.</span>
         </div>
 
         <div class="field">
@@ -591,6 +580,7 @@
         <div class="review" id="review"></div>
       </section>
 
+      <div class="senderr" id="sendError" role="alert" hidden><span></span></div>
       <div class="nav">
         <button type="button" class="btn btn-ghost" id="backBtn">← Back</button>
         <span class="saved" id="savedNote" aria-live="polite"></span>
@@ -602,7 +592,7 @@
     <div class="thanks" role="status">
       <div class="big" aria-hidden="true">✓</div>
       <h2>Thank you, your answers were sent</h2>
-      <p>A copy of the confirmation is on its way to your email. We'll review everything and come back to you with the next steps.</p>
+      <p>We'll review everything and come back to you with the next steps.</p>
     </div>
   </div>
 </main>
@@ -805,13 +795,54 @@
   }
 
   /* ---- submit ---- */
+  var errBox = document.getElementById('sendError');
   form.addEventListener('submit', function(e){
+    e.preventDefault();
     for (var i = 0; i < steps.length; i++) {
-      if (!validStep(i)) { e.preventDefault(); go(i); validStep(i); return; }
+      if (!validStep(i)) { go(i); validStep(i); return; }
     }
     document.querySelectorAll('[data-multi]').forEach(function(fs){ fs._sync(); });
-    if (/^https?:/.test(location.protocol)) document.getElementById('nextUrl').value = location.href.split('?')[0].split('#')[0] + '?sent=1';
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function(el){
+      if (!el.name || el.type === 'file') return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      if (el.closest('[hidden]')) return;
+      var v = (el.value || '').trim();
+      if (v === '' && el.name.charAt(0) !== '_') return;
+      data[el.name] = v;
+    });
+    if (data._honey) return;
+    errBox.hidden = true;
     submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, 25000);
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
+    .then(function(res){
+      clearTimeout(timer);
+      var ok = res.ok && String(res.j.success) === 'true';
+      if (!ok) throw new Error(res.j.message || 'Server error');
+      var msg = res.j.message || '';
+      if (/activat/i.test(msg)) {
+        document.querySelector('.thanks h2').textContent = 'Almost there: the form needs activation';
+        document.querySelector('.thanks p').textContent = msg;
+      }
+      try { localStorage.removeItem(KEY); } catch(e){}
+      document.body.classList.add('sent');
+      window.scrollTo(0, 0);
+    }).catch(function(err){
+      clearTimeout(timer);
+      submitBtn.disabled = false; submitBtn.textContent = 'Try again';
+      errBox.querySelector('span').textContent = (err && err.name === 'AbortError')
+        ? 'The connection is taking too long. Your answers are saved on this device, so please try again in a moment.'
+        : 'Your answers could not be sent (' + (err && err.message ? err.message : 'network error') + '). They are saved on this device, so please try again.';
+      errBox.hidden = false;
+      errBox.scrollIntoView({block:'center'});
+    });
   });
 
   var start = restore();
