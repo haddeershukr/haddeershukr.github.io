@@ -164,11 +164,11 @@
       <div class="bar" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
     </div>
 
-    <form id="qform" action="https://formsubmit.co/ajax/haddeershukr@gmail.com" method="POST" novalidate>
-      <input type="hidden" name="_subject" value="Shakti Agro Food: questionnaire answers">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <form id="qform" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <input type="hidden" name="access_key" value="fad6ef0d-b18a-4a10-b2d7-04aac4408a7b">
+      <input type="hidden" name="subject" value="Shakti Agro Food: questionnaire answers">
+      <input type="hidden" name="from_name" value="Project questionnaire">
+      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <!-- STEP 1 -->
       <section class="step" data-title="About you">
@@ -762,7 +762,7 @@
     t = setTimeout(function(){
       var data = { step: cur, users: userRows.children.length, v: {} };
       form.querySelectorAll('input,textarea,select').forEach(function(el){
-        if (!el.name || el.name.charAt(0) === '_' || el.type === 'file' || el.type === 'hidden') return;
+        if (!el.name || el.name === 'botcheck' || el.type === 'file' || el.type === 'hidden') return;
         if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; }
         else data.v[el.name] = el.value;
       });
@@ -808,10 +808,10 @@
       if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
       if (el.closest('[hidden]')) return;
       var v = (el.value || '').trim();
-      if (v === '' && el.name.charAt(0) !== '_') return;
+      if (v === '') return;
       data[el.name] = v;
     });
-    if (data._honey) return;
+    if (data.botcheck) return;
     errBox.hidden = true;
     submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
     var ctrl = ('AbortController' in window) ? new AbortController() : null;
@@ -826,11 +826,6 @@
       clearTimeout(timer);
       var ok = res.ok && String(res.j.success) === 'true';
       if (!ok) throw new Error(res.j.message || 'Server error');
-      var msg = res.j.message || '';
-      if (/activat/i.test(msg)) {
-        document.querySelector('.thanks h2').textContent = 'Almost there: the form needs activation';
-        document.querySelector('.thanks p').textContent = msg;
-      }
       try { localStorage.removeItem(KEY); } catch(e){}
       document.body.classList.add('sent');
       window.scrollTo(0, 0);
