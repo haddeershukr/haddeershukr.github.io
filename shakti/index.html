@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Questionnaire · Shakti Agro Food Platform</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0B2E24; --green-800:#0E3B2E; --green-600:#1F6B4F; --green-100:#E6F1EC; --green-50:#F2F8F5;
+    --orange:#F59E0B; --orange-600:#D97706; --orange-50:#FFF7E8;
+    --ink:#14201B; --muted:#4F5D57; --line:#DCE3DF; --bg:#F6F7F4; --white:#fff;
+    --error:#B42318; --error-bg:#FEF3F2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
+  a{color:var(--green-600)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* Header */
+  .top{background:var(--green-800);color:#fff}
+  .top-inner{max-width:760px;margin:0 auto;padding:28px 20px 76px}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:600;color:#FCD34D;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:4px 10px;border-radius:999px}
+  .top h1{font-size:clamp(24px,4vw,32px);margin:14px 0 8px}
+  .top p{margin:0;color:#D5E3DC;max-width:560px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:#D5E3DC}
+  .meta span::before{content:"✓ ";color:#FCD34D;font-weight:700}
+
+  /* Shell */
+  .shell{max-width:760px;margin:-52px auto 48px;padding:0 16px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(11,46,36,.07)}
+
+  /* Progress */
+  .progress{position:sticky;top:0;z-index:5;background:var(--white);border-radius:20px 20px 0 0;border-bottom:1px solid var(--line);padding:16px 24px 14px}
+  .progress-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
+  .progress-row strong{font-size:15px}
+  .progress-row span{color:var(--muted);white-space:nowrap}
+  .bar{height:6px;background:var(--green-100);border-radius:99px;margin-top:10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--green-600);border-radius:99px;transition:width .3s ease}
+
+  /* Steps */
+  .step{display:none;padding:28px 24px 8px}
+  .step.active{display:block}
+  .step h2{font-size:22px}
+  .step .lead{color:var(--muted);margin:6px 0 22px}
+
+  .field{margin:0 0 24px;border:0;padding:0;min-width:0}
+  .field > label, .field > legend{display:block;font-weight:600;margin-bottom:8px;padding:0;font-size:15px}
+  .hint{display:block;color:var(--muted);font-size:14px;font-weight:400;margin-top:-4px;margin-bottom:10px}
+  .opt{color:var(--muted);font-weight:400;font-size:13px}
+  .req{color:var(--error);font-weight:600}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  @media (max-width:620px){.grid2{grid-template-columns:1fr}}
+
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],input[type=url],select,textarea{
+    width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;transition:border-color .15s, box-shadow .15s}
+  textarea{min-height:96px;resize:vertical}
+  input::placeholder,textarea::placeholder{color:#7C8A84}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green-600);box-shadow:0 0 0 3px rgba(31,107,79,.18)}
+  .invalid input,.invalid textarea,.invalid .chips{border-color:var(--error)!important}
+  .err{display:none;color:var(--error);font-size:14px;margin-top:6px}
+  .invalid .err{display:block}
+
+  /* Chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;border-radius:12px}
+  .chip{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;user-select:none;transition:all .15s}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px}
+  .chip:hover{border-color:#B7C6BF;background:var(--green-50)}
+  .chip:has(input:checked){border-color:var(--green-600);background:var(--green-100);color:var(--green-900);font-weight:600}
+  .chip:has(input:checked)::before{content:"✓";font-weight:700;color:var(--green-600)}
+  .chip:has(input:focus-visible){outline:3px solid rgba(31,107,79,.35);outline-offset:2px}
+  .chips.stack{flex-direction:column;align-items:stretch}
+  .chips.stack .chip{border-radius:12px}
+  .chip small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+
+  /* Doc matrix */
+  .matrix{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .mrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+  .mrow:first-child{border-top:0}
+  .mrow .chips{gap:6px}
+  .mrow .chip{min-height:38px;padding:6px 12px;font-size:14px}
+  @media (max-width:620px){.mrow{grid-template-columns:1fr}}
+
+  .tip{display:flex;gap:10px;background:var(--orange-50);border:1px solid #FBD38D;color:#7A4A06;border-radius:12px;padding:12px 14px;font-size:14px;margin:-8px 0 24px}
+  .tip b{color:#5C3805}
+  .note{background:var(--green-50);border:1px solid var(--green-100);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted);margin-bottom:22px}
+
+  /* Repeating rows */
+  .rows{display:flex;flex-direction:column;gap:12px}
+  .rowcard{border:1.5px solid var(--line);border-radius:12px;padding:14px 14px 2px;position:relative;background:#FCFDFC}
+  .rowcard .rowhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:600;font-size:14px;color:var(--muted)}
+  .rowcard .field{margin-bottom:12px}
+  .rowcard label{font-size:14px;font-weight:500;display:block;margin-bottom:6px}
+  .linkbtn{background:none;border:0;color:var(--green-600);font:inherit;font-weight:600;cursor:pointer;padding:8px 4px;min-height:40px}
+  .linkbtn.danger{color:var(--error);font-size:14px}
+  .addbtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;border:1.5px dashed #B7C6BF;background:#fff;color:var(--green-800);border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer;min-height:48px;width:100%;justify-content:center}
+  .addbtn:hover{background:var(--green-50);border-color:var(--green-600)}
+
+  /* Upload */
+  .drop{display:flex;align-items:center;gap:14px;border:1.5px dashed #B7C6BF;border-radius:12px;padding:14px;background:#FCFDFC;cursor:pointer;transition:all .15s}
+  .drop:hover,.drop.over{border-color:var(--green-600);background:var(--green-50)}
+  .drop:has(input:focus-visible){outline:3px solid rgba(31,107,79,.35);outline-offset:2px}
+  .drop input{position:absolute;opacity:0;width:1px;height:1px}
+  .drop .ico{flex:none;width:42px;height:42px;border-radius:10px;background:var(--green-100);display:grid;place-items:center;color:var(--green-800);font-size:20px}
+  .drop .t,.drop .s,.drop .files{display:block}
+  .step h2:focus{outline:none}
+  .drop .t{font-weight:600;font-size:15px}
+  .drop .s{color:var(--muted);font-size:13px}
+  .drop .files{color:var(--green-800);font-size:14px;font-weight:600;margin-top:2px;word-break:break-word}
+
+  /* Review */
+  .review{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+  .rv{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+  .rv .n{font-weight:600}
+  .rv .c{color:var(--muted);font-size:14px}
+  .rv .c.done{color:var(--green-600)}
+
+  /* Footer nav */
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px 24px;border-top:1px solid var(--line);margin-top:8px}
+  .btn{font:inherit;font-weight:600;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer;border:1.5px solid transparent;transition:all .15s}
+  .btn-primary{background:var(--orange);color:#231400}
+  .btn-primary:hover{background:var(--orange-600);color:#fff}
+  .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:#B7C6BF;background:var(--green-50)}
+  .btn:focus-visible{outline:3px solid rgba(31,107,79,.35);outline-offset:2px}
+  .btn[hidden]{display:none}
+  .btn:disabled{opacity:.6;cursor:wait}
+  .saved{font-size:13px;color:var(--muted);text-align:center;flex:1}
+
+  /* Thank you */
+  .thanks{display:none;padding:48px 24px;text-align:center}
+  .thanks .big{width:64px;height:64px;border-radius:50%;background:var(--green-100);color:var(--green-600);display:grid;place-items:center;font-size:30px;margin:0 auto 16px}
+  .thanks p{color:var(--muted);max-width:460px;margin:8px auto 0}
+  body.sent .thanks{display:block}
+  body.sent form,body.sent .progress{display:none}
+
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <span class="eyebrow">Shakti Agro Food · Dubai</span>
+    <h1>Product Enquiry &amp; Sales Platform: project questionnaire</h1>
+    <p>Your answers help us build the platform around how your business actually works. Most questions are a single click.</p>
+    <div class="meta"><span>About 10 minutes</span><span>Only 3 required fields</span><span>"Not sure" is a fine answer</span><span>Progress saves on this device</span></div>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="card">
+    <div class="progress" aria-live="polite">
+      <div class="progress-row"><strong id="stepTitle">About you</strong><span id="stepCount">Step 1 of 9</span></div>
+      <div class="bar" role="progressbar" aria-label="Questionnaire progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barFill"></i></div>
+    </div>
+
+    <form id="qform" action="https://formsubmit.co/haddeershukr@gmail.com" method="POST" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="_subject" value="Shakti Agro Food: questionnaire answers">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" id="nextUrl" value="">
+      <input type="hidden" name="_autoresponse" value="Thank you! We have received your answers for the Shakti Agro Food platform and will get back to you with the next steps shortly.">
+      <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <!-- STEP 1 -->
+      <section class="step" data-title="About you">
+        <h2>About you</h2>
+        <p class="lead">So we know who to contact with follow-up questions.</p>
+        <div class="grid2">
+          <div class="field" data-required>
+            <label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-name" type="text" name="1.1 Contact name" autocomplete="name" required>
+            <div class="err" role="alert">Please enter your name.</div>
+          </div>
+          <div class="field">
+            <label for="f-role">Your role <span class="opt">(optional)</span></label>
+            <input id="f-role" type="text" name="1.2 Role" placeholder="e.g. Sales Manager" autocomplete="organization-title">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field" data-required data-type="email">
+            <label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label>
+            <input id="f-email" type="email" name="email" autocomplete="email" inputmode="email" required>
+            <div class="err" role="alert">Please enter a valid email, e.g. name@company.com.</div>
+          </div>
+          <div class="field">
+            <label for="f-phone">Phone / WhatsApp <span class="opt">(optional)</span></label>
+            <input id="f-phone" type="tel" name="1.4 Phone / WhatsApp" autocomplete="tel" inputmode="tel" placeholder="+971 …">
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" data-title="Your business">
+        <h2>Your business</h2>
+        <p class="lead">This decides how the platform is structured, so it matters most.</p>
+
+        <fieldset class="field" data-required data-radio="2.1 Trade direction">
+          <legend>How does Shakti trade? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="2.1 Trade direction" value="Export only"><span>Export only<small>We sell to buyers abroad</small></span></label>
+            <label class="chip"><input type="radio" name="2.1 Trade direction" value="Import only"><span>Import only<small>We buy from suppliers abroad</small></span></label>
+            <label class="chip"><input type="radio" name="2.1 Trade direction" value="Import and export"><span>Both import and export</span></label>
+            <label class="chip"><input type="radio" name="2.1 Trade direction" value="Re-export through Dubai"><span>Re-export<small>We import into Dubai, then sell to other countries</small></span></label>
+          </div>
+          <div class="err" role="alert">Please choose one option.</div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-export">Which products do you export? <span class="opt">(optional)</span></label>
+          <textarea id="f-export" name="2.2 Products exported" placeholder="e.g. 1121 Basmati rice, turmeric, red chilli…"></textarea>
+        </div>
+        <div class="field" data-show-if="2.1 Trade direction" data-show-values="Import only|Import and export|Re-export through Dubai">
+          <label for="f-import">Which products do you import? <span class="opt">(optional)</span></label>
+          <textarea id="f-import" name="2.3 Products imported" placeholder="e.g. fresh apples, mangoes, kiwi…"></textarea>
+        </div>
+
+        <fieldset class="field" data-multi="2.4 Where buyers are">
+          <legend>Where are your buyers? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Inside UAE">Inside UAE</label>
+            <label class="chip"><input type="checkbox" value="GCC">GCC</label>
+            <label class="chip"><input type="checkbox" value="Africa">Africa</label>
+            <label class="chip"><input type="checkbox" value="Asia">Asia</label>
+            <label class="chip"><input type="checkbox" value="Europe">Europe</label>
+            <label class="chip"><input type="checkbox" value="Americas">Americas</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>The design mockup shows rice, spices, pulses, oil seeds and dry fruits. Your website shows fresh fruits and vegetables. Which products should the catalogue show?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Dry products as in the mockup">Dry products, as in the mockup</label>
+            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Fresh fruits and vegetables">Fresh fruits &amp; vegetables, as on the website</label>
+            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Both">Both</label>
+            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Not sure">Not sure yet</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" data-title="Product catalogue">
+        <h2>Product catalogue</h2>
+        <p class="lead">How products appear to your buyers.</p>
+
+        <fieldset class="field">
+          <legend>About how many products will the catalogue have?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="3.1 Number of products" value="1–10">1–10</label>
+            <label class="chip"><input type="radio" name="3.1 Number of products" value="11–30">11–30</label>
+            <label class="chip"><input type="radio" name="3.1 Number of products" value="31–100">31–100</label>
+            <label class="chip"><input type="radio" name="3.1 Number of products" value="100+">100+</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Should buyers see prices?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="3.2 Show prices" value="No, quotation only">No, quotation only</label>
+            <label class="chip"><input type="radio" name="3.2 Show prices" value="Yes, for all products">Yes, for all products</label>
+            <label class="chip"><input type="radio" name="3.2 Show prices" value="Only for some products">Only for some</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Who decides which products are "Recommended" and shown first?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="3.3 Recommended products" value="Admin picks them manually">Admin picks them</label>
+            <label class="chip"><input type="radio" name="3.3 Recommended products" value="Automatic: most enquired">Automatic: most enquired</label>
+            <label class="chip"><input type="radio" name="3.3 Recommended products" value="Not sure">Not sure</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="3.4 Quantity units">
+          <legend>Which units do you sell in? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Metric tons (MT)">Metric tons (MT)</label>
+            <label class="chip"><input type="checkbox" value="Kg">Kg</label>
+            <label class="chip"><input type="checkbox" value="Cartons">Cartons</label>
+            <label class="chip"><input type="checkbox" value="Bags">Bags</label>
+            <label class="chip"><input type="checkbox" value="Pallets">Pallets</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Do any products need refrigerated (reefer) containers?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="3.5 Reefer needed" value="Yes">Yes</label>
+            <label class="chip"><input type="radio" name="3.5 Reefer needed" value="Some products">Some products</label>
+            <label class="chip"><input type="radio" name="3.5 Reefer needed" value="No">No</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>After launch, who will add and edit products?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="3.6 Product updates by" value="Our team">Our team</label>
+            <label class="chip"><input type="radio" name="3.6 Product updates by" value="Developer, as part of support">You, as part of support</label>
+            <label class="chip"><input type="radio" name="3.6 Product updates by" value="Not sure">Not sure</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step" data-title="Enquiry form">
+        <h2>The buyer enquiry form</h2>
+        <p class="lead">What buyers fill in when they ask for a product.</p>
+
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:8px">For each document, should buyers have to upload it?</span>
+          <div class="tip" role="note"><span aria-hidden="true">💡</span><span><b>Tip:</b> every required document makes some buyers leave the form. A good balance is to require only 1–2 key documents, and have your sales team request the rest once a lead is qualified.</span></div>
+          <div class="matrix">
+            <div class="mrow"><span>Company registration certificate</span><div class="chips" role="radiogroup" aria-label="Company registration certificate">
+              <label class="chip"><input type="radio" name="4.1 Doc: Company registration" value="Required">Required</label><label class="chip"><input type="radio" name="4.1 Doc: Company registration" value="Optional">Optional</label><label class="chip"><input type="radio" name="4.1 Doc: Company registration" value="Don't ask">Don't ask</label></div></div>
+            <div class="mrow"><span>Import / export licence</span><div class="chips" role="radiogroup" aria-label="Import / export licence">
+              <label class="chip"><input type="radio" name="4.2 Doc: Import/export licence" value="Required">Required</label><label class="chip"><input type="radio" name="4.2 Doc: Import/export licence" value="Optional">Optional</label><label class="chip"><input type="radio" name="4.2 Doc: Import/export licence" value="Don't ask">Don't ask</label></div></div>
+            <div class="mrow"><span>Business / trade licence</span><div class="chips" role="radiogroup" aria-label="Business / trade licence">
+              <label class="chip"><input type="radio" name="4.3 Doc: Business licence" value="Required">Required</label><label class="chip"><input type="radio" name="4.3 Doc: Business licence" value="Optional">Optional</label><label class="chip"><input type="radio" name="4.3 Doc: Business licence" value="Don't ask">Don't ask</label></div></div>
+            <div class="mrow"><span>Company profile</span><div class="chips" role="radiogroup" aria-label="Company profile">
+              <label class="chip"><input type="radio" name="4.4 Doc: Company profile" value="Required">Required</label><label class="chip"><input type="radio" name="4.4 Doc: Company profile" value="Optional">Optional</label><label class="chip"><input type="radio" name="4.4 Doc: Company profile" value="Don't ask">Don't ask</label></div></div>
+            <div class="mrow"><span>Product specifications</span><div class="chips" role="radiogroup" aria-label="Product specifications">
+              <label class="chip"><input type="radio" name="4.5 Doc: Product specifications" value="Required">Required</label><label class="chip"><input type="radio" name="4.5 Doc: Product specifications" value="Optional">Optional</label><label class="chip"><input type="radio" name="4.5 Doc: Product specifications" value="Don't ask">Don't ask</label></div></div>
+          </div>
+        </div>
+
+        <fieldset class="field" data-multi="4.6 Container / shipment options">
+          <legend>Which shipment options should buyers be able to choose? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="20 FT">20 FT</label>
+            <label class="chip"><input type="checkbox" value="40 FT">40 FT</label>
+            <label class="chip"><input type="checkbox" value="40 FT HC">40 FT HC</label>
+            <label class="chip"><input type="checkbox" value="Reefer 20 FT">Reefer 20 FT</label>
+            <label class="chip"><input type="checkbox" value="Reefer 40 FT">Reefer 40 FT</label>
+            <label class="chip"><input type="checkbox" value="LCL (part container)">LCL (part container)</label>
+            <label class="chip"><input type="checkbox" value="Bulk shipment">Bulk shipment</label>
+            <label class="chip"><input type="checkbox" value="Local delivery in UAE">Local delivery in UAE</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="4.7 Trade terms">
+          <legend>Which trade terms do you offer? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="FOB">FOB</label>
+            <label class="chip"><input type="checkbox" value="CIF">CIF</label>
+            <label class="chip"><input type="checkbox" value="CFR">CFR</label>
+            <label class="chip"><input type="checkbox" value="EXW">EXW</label>
+            <label class="chip"><input type="checkbox" value="DDP">DDP</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="4.8 Platform languages">
+          <legend>Which languages should buyers see?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="English">English</label>
+            <label class="chip"><input type="checkbox" value="Arabic">Arabic</label>
+            <label class="chip"><input type="checkbox" value="French">French</label>
+            <label class="chip"><input type="checkbox" value="Hindi">Hindi</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="step" data-title="Suppliers (import)">
+        <h2>Suppliers (import side)</h2>
+        <p class="lead" id="importLead">If you also buy from suppliers, the platform can collect their offers too.</p>
+        <div class="note" id="importSkip" hidden>You chose <b>Export only</b>, so you can skip this step. Press <b>Next</b>.</div>
+
+        <fieldset class="field">
+          <legend>Would you like suppliers to send you product offers through the platform?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="5.1 Supplier offer form" value="Yes, in this first version"><span>Yes, in this first version</span></label>
+            <label class="chip"><input type="radio" name="5.1 Supplier offer form" value="Yes, in a later phase"><span>Yes, but in a later phase</span></label>
+            <label class="chip"><input type="radio" name="5.1 Supplier offer form" value="No"><span>No</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="5.2 Supplier offer details">
+          <legend>What should a supplier tell you in their offer?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Product and variety">Product &amp; variety</label>
+            <label class="chip"><input type="checkbox" value="Country of origin">Origin</label>
+            <label class="chip"><input type="checkbox" value="Price">Price</label>
+            <label class="chip"><input type="checkbox" value="Available quantity">Available quantity</label>
+            <label class="chip"><input type="checkbox" value="Season / availability dates">Season / dates</label>
+            <label class="chip"><input type="checkbox" value="Packaging">Packaging</label>
+            <label class="chip"><input type="checkbox" value="Samples available">Samples</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="5.3 Supplier documents">
+          <legend>Which documents should suppliers upload?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Company registration">Company registration</label>
+            <label class="chip"><input type="checkbox" value="Quality certificates (e.g. GlobalGAP, ISO)">Quality certificates</label>
+            <label class="chip"><input type="checkbox" value="Phytosanitary certificate">Phytosanitary</label>
+            <label class="chip"><input type="checkbox" value="Certificate of origin">Certificate of origin</label>
+            <label class="chip"><input type="checkbox" value="Lab / test reports">Lab reports</label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 6 -->
+      <section class="step" data-title="Sales team">
+        <h2>Your sales team</h2>
+        <p class="lead">How enquiries move inside your company.</p>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="f-admins">Number of admins</label>
+            <input id="f-admins" type="number" name="6.1 Number of admins" min="0" inputmode="numeric" placeholder="e.g. 1">
+          </div>
+          <div class="field">
+            <label for="f-reps">Number of sales reps</label>
+            <input id="f-reps" type="number" name="6.2 Number of sales reps" min="0" inputmode="numeric" placeholder="e.g. 3">
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>How should new enquiries be assigned to reps?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="6.3 Assignment" value="Manually by admin"><span>Admin assigns them manually</span></label>
+            <label class="chip"><input type="radio" name="6.3 Assignment" value="Automatic by country / region"><span>Automatically by country / region</span></label>
+            <label class="chip"><input type="radio" name="6.3 Assignment" value="Automatic by product"><span>Automatically by product</span></label>
+            <label class="chip"><input type="radio" name="6.3 Assignment" value="Automatic in turn (round robin)"><span>Automatically in turn, so everyone gets an equal share</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="6.4 Good lead signals">
+          <legend>What makes an enquiry a high-priority lead for you? <span class="opt">(select all that apply)</span></legend>
+          <span class="hint">We use this to score and sort enquiries automatically.</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Large order (many containers)">Large order</label>
+            <label class="chip"><input type="checkbox" value="Documents uploaded">Documents uploaded</label>
+            <label class="chip"><input type="checkbox" value="Has import/export experience">Has trade experience</label>
+            <label class="chip"><input type="checkbox" value="Target country">Target country</label>
+            <label class="chip"><input type="checkbox" value="Has a company website">Has a website</label>
+            <label class="chip"><input type="checkbox" value="Returning customer">Returning customer</label>
+            <label class="chip"><input type="checkbox" value="CIF requested">Wants CIF</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-target">Target countries or anything else that makes a lead important <span class="opt">(optional)</span></label>
+          <input id="f-target" type="text" name="6.5 Lead priority notes" placeholder="e.g. Kenya, Saudi Arabia, orders above 5 containers…">
+        </div>
+
+        <fieldset class="field" data-multi="6.6 Follow-up reminders via">
+          <legend>How should reps get follow-up reminders?</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Inside the platform">Inside the platform</label>
+            <label class="chip"><input type="checkbox" value="Email">Email</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Who can see the documents buyers upload?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="6.7 Document access" value="Admins only"><span>Admins only</span></label>
+            <label class="chip"><input type="radio" name="6.7 Document access" value="Admins and the assigned rep"><span>Admins + the rep assigned to that enquiry</span></label>
+            <label class="chip"><input type="radio" name="6.7 Document access" value="All sales team"><span>The whole sales team</span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- STEP 7 -->
+      <section class="step" data-title="Emails & website">
+        <h2>Emails &amp; website address</h2>
+        <p class="lead">Where notifications go and where the platform lives.</p>
+
+        <div class="field">
+          <label for="f-notify">Which email(s) should receive new enquiry notifications?</label>
+          <input id="f-notify" type="text" name="7.1 Notification emails" inputmode="email" placeholder="e.g. info@shaktiagrofood.com">
+          <span class="hint" style="margin-top:6px">Separate several emails with a comma.</span>
+        </div>
+
+        <fieldset class="field">
+          <legend>Emails to buyers should be sent from…</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="7.2 Send emails from" value="info@shaktiagrofood.com"><span>info@shaktiagrofood.com<small>Looks most professional. Needs access to your domain settings.</small></span></label>
+            <label class="chip"><input type="radio" name="7.2 Send emails from" value="Another address"><span>Another address</span></label>
+            <label class="chip"><input type="radio" name="7.2 Send emails from" value="Not sure"><span>Not sure, recommend one</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Where should the platform be?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="7.3 Platform address" value="Subdomain e.g. enquiry.shaktiagrofood.com"><span>A sub-address of your website<small>e.g. enquiry.shaktiagrofood.com</small></span></label>
+            <label class="chip"><input type="radio" name="7.3 Platform address" value="Replace the current website"><span>Replace the current website</span></label>
+            <label class="chip"><input type="radio" name="7.3 Platform address" value="Not sure"><span>Not sure, recommend one</span></label>
+          </div>
+        </fieldset>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="f-dns">Who manages your domain / website?</label>
+            <input id="f-dns" type="text" name="7.4 Domain contact" placeholder="Name and email or phone">
+          </div>
+          <div class="field">
+            <label for="f-host">Where is the domain registered? <span class="opt">(if known)</span></label>
+            <input id="f-host" type="text" name="7.5 Domain provider" placeholder="e.g. GoDaddy, Hostinger">
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 8 -->
+      <section class="step" data-title="Timeline & support">
+        <h2>Timeline, data &amp; support</h2>
+        <p class="lead">Helps us plan delivery.</p>
+
+        <div class="grid2">
+          <div class="field">
+            <label for="f-launch">Preferred launch date</label>
+            <input id="f-launch" type="date" name="8.1 Preferred launch date">
+          </div>
+          <div class="field">
+            <label for="f-budget">Budget <span class="opt">(optional)</span></label>
+            <input id="f-budget" type="text" name="8.2 Budget" placeholder="Amount, or &quot;prefer to discuss&quot;">
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend>Do you have existing customers or enquiries to move into the platform?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="8.3 Existing data" value="Yes, in Excel / Google Sheets">Yes, in Excel / Sheets</label>
+            <label class="chip"><input type="radio" name="8.3 Existing data" value="Yes, in another system">Yes, another system</label>
+            <label class="chip"><input type="radio" name="8.3 Existing data" value="No, start fresh">No, start fresh</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Support after launch</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="8.4 Support after launch" value="Not needed">Not needed</label>
+            <label class="chip"><input type="radio" name="8.4 Support after launch" value="3 months">3 months</label>
+            <label class="chip"><input type="radio" name="8.4 Support after launch" value="6 months">6 months</label>
+            <label class="chip"><input type="radio" name="8.4 Support after launch" value="12 months">12 months</label>
+            <label class="chip"><input type="radio" name="8.4 Support after launch" value="Let's discuss">Let's discuss</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-train">How many people need training?</label>
+          <input id="f-train" type="number" name="8.5 People to train" min="0" inputmode="numeric" placeholder="e.g. 4" style="max-width:200px">
+        </div>
+      </section>
+
+      <!-- STEP 9 -->
+      <section class="step" data-title="Files & review">
+        <h2>Files &amp; final check</h2>
+        <p class="lead">Upload what you have now. Anything missing can be sent later by email or WhatsApp.</p>
+
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:8px">Logo <span class="opt">(SVG or high-resolution PNG)</span></span>
+          <label class="drop"><input type="file" name="Logo" accept=".svg,.png,.jpg,.jpeg,.pdf,.ai,.eps"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">SVG, PNG, PDF or AI</span><span class="files"></span></span></label>
+        </div>
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:8px">Product list <span class="opt">(any format is fine)</span></span>
+          <label class="drop"><input type="file" name="Product list" accept=".xlsx,.xls,.csv,.pdf,.doc,.docx"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">Excel, CSV, PDF or Word. Include name, category, origin, grades, packaging and minimum order.</span><span class="files"></span></span></label>
+        </div>
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:8px">Terms &amp; privacy policy text <span class="opt">(shown next to the consent checkbox)</span></span>
+          <label class="drop"><input type="file" name="Terms and privacy" accept=".pdf,.doc,.docx,.txt"><span class="ico" aria-hidden="true">⬆</span><span><span class="t">Choose file or drag it here</span><span class="s">PDF, Word or text</span><span class="files"></span></span></label>
+        </div>
+        <div class="field">
+          <label for="f-link">Link for product photos or large files <span class="opt">(optional)</span></label>
+          <input id="f-link" type="url" name="9.1 Files link" inputmode="url" placeholder="Google Drive, Dropbox or WeTransfer link">
+          <span class="hint" style="margin-top:6px">Uploads above are limited to about 10 MB in total, so please share photos as a link.</span>
+        </div>
+
+        <div class="field">
+          <span style="display:block;font-weight:600;margin-bottom:4px">Platform users <span class="opt">(optional, can be sent later)</span></span>
+          <span class="hint">Everyone who needs a login.</span>
+          <div class="rows" id="userRows"></div>
+          <button type="button" class="addbtn" id="addUser">+ Add a user</button>
+        </div>
+
+        <div class="field">
+          <label for="f-notes">Anything else we should know? <span class="opt">(optional)</span></label>
+          <textarea id="f-notes" name="9.2 Other notes"></textarea>
+        </div>
+
+        <h3 style="font-size:17px;margin:8px 0 12px">Your answers at a glance</h3>
+        <div class="review" id="review"></div>
+      </section>
+
+      <div class="nav">
+        <button type="button" class="btn btn-ghost" id="backBtn">← Back</button>
+        <span class="saved" id="savedNote" aria-live="polite"></span>
+        <button type="button" class="btn btn-primary" id="nextBtn">Next →</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn" hidden>Send answers</button>
+      </div>
+    </form>
+
+    <div class="thanks" role="status">
+      <div class="big" aria-hidden="true">✓</div>
+      <h2>Thank you, your answers were sent</h2>
+      <p>A copy of the confirmation is on its way to your email. We'll review everything and come back to you with the next steps.</p>
+    </div>
+  </div>
+</main>
+<footer>Prepared for Shakti Agro Food Products Co LLC · Questions? Reply to the email you received with this link.</footer>
+
+<script>
+(function(){
+  var KEY = 'shakti-questionnaire-v1';
+  var form = document.getElementById('qform');
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.step'));
+  var cur = 0;
+  var backBtn = document.getElementById('backBtn'), nextBtn = document.getElementById('nextBtn'), submitBtn = document.getElementById('submitBtn');
+
+  if (/[?&]sent=1/.test(location.search)) {
+    document.body.classList.add('sent');
+    try { localStorage.removeItem(KEY); } catch(e){}
+    return;
+  }
+
+  /* ---- multi-select groups -> one hidden field each ---- */
+  document.querySelectorAll('[data-multi]').forEach(function(fs){
+    var h = document.createElement('input');
+    h.type = 'hidden'; h.name = fs.getAttribute('data-multi');
+    fs.appendChild(h);
+    var sync = function(){
+      h.value = Array.prototype.slice.call(fs.querySelectorAll('input[type=checkbox]:checked')).map(function(c){return c.value}).join(', ');
+    };
+    fs.addEventListener('change', sync); fs._sync = sync;
+  });
+
+  /* ---- repeating user rows ---- */
+  var userRows = document.getElementById('userRows');
+  function renumber(){
+    Array.prototype.slice.call(userRows.children).forEach(function(card, i){
+      var n = i + 1;
+      card.querySelector('.rowhead span').textContent = 'User ' + n;
+      card.querySelectorAll('[data-k]').forEach(function(inp){
+        inp.name = '9.3 User ' + n + ' – ' + inp.getAttribute('data-k');
+        inp.id = 'u' + n + inp.getAttribute('data-k').replace(/\W/g,'');
+        var lab = inp.parentNode.querySelector('label'); if (lab) lab.htmlFor = inp.id;
+      });
+    });
+  }
+  function addUser(focus){
+    var card = document.createElement('div');
+    card.className = 'rowcard';
+    card.innerHTML =
+      '<div class="rowhead"><span></span><button type="button" class="linkbtn danger">Remove</button></div>' +
+      '<div class="grid2"><div class="field"><label>Name</label><input type="text" data-k="Name" autocomplete="off"></div>' +
+      '<div class="field"><label>Email</label><input type="email" data-k="Email" inputmode="email" autocomplete="off"></div></div>' +
+      '<div class="field"><label>Role</label><select data-k="Role"><option value="">Choose…</option><option>Admin</option><option>Sales representative</option></select></div>';
+    card.querySelector('.danger').addEventListener('click', function(){ card.remove(); renumber(); save(); });
+    userRows.appendChild(card); renumber();
+    if (focus) card.querySelector('input').focus();
+  }
+  document.getElementById('addUser').addEventListener('click', function(){ addUser(true); });
+
+  /* ---- file pickers ---- */
+  document.querySelectorAll('.drop').forEach(function(d){
+    var inp = d.querySelector('input'), out = d.querySelector('.files');
+    inp.addEventListener('change', function(){
+      out.textContent = inp.files.length ? '✓ ' + Array.prototype.map.call(inp.files, function(f){return f.name}).join(', ') : '';
+    });
+    ['dragenter','dragover'].forEach(function(ev){ d.addEventListener(ev, function(e){ e.preventDefault(); d.classList.add('over'); }); });
+    ['dragleave','drop'].forEach(function(ev){ d.addEventListener(ev, function(e){ e.preventDefault(); d.classList.remove('over'); }); });
+    d.addEventListener('drop', function(e){
+      if (e.dataTransfer && e.dataTransfer.files.length){ inp.files = e.dataTransfer.files; inp.dispatchEvent(new Event('change')); }
+    });
+  });
+
+  /* ---- conditional fields ---- */
+  function direction(){
+    var r = form.querySelector('input[name="2.1 Trade direction"]:checked'); return r ? r.value : '';
+  }
+  function applyConditions(){
+    document.querySelectorAll('[data-show-if]').forEach(function(el){
+      var vals = el.getAttribute('data-show-values').split('|');
+      el.hidden = vals.indexOf(direction()) === -1;
+    });
+    var exportOnly = direction() === 'Export only';
+    document.getElementById('importSkip').hidden = !exportOnly;
+  }
+
+  /* ---- validation ---- */
+  function validStep(i){
+    var ok = true, first = null;
+    steps[i].querySelectorAll('[data-required]').forEach(function(f){
+      var good;
+      if (f.hasAttribute('data-radio')) {
+        good = !!f.querySelector('input:checked');
+      } else {
+        var inp = f.querySelector('input,textarea');
+        var v = inp.value.trim();
+        good = v.length > 0 && (f.getAttribute('data-type') !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+      }
+      f.classList.toggle('invalid', !good);
+      var target = f.querySelector('input,textarea');
+      if (target) target.setAttribute('aria-invalid', good ? 'false' : 'true');
+      if (!good) { ok = false; if (!first) first = f; }
+    });
+    if (first) { var t = first.querySelector('input,textarea'); first.scrollIntoView({block:'center'}); if (t) t.focus({preventScroll:true}); }
+    return ok;
+  }
+  form.addEventListener('input', function(e){
+    var f = e.target.closest('[data-required]');
+    if (f && f.classList.contains('invalid')) { f.classList.remove('invalid'); }
+  });
+  form.addEventListener('change', function(e){
+    var f = e.target.closest('[data-required]');
+    if (f) f.classList.remove('invalid');
+    applyConditions(); save();
+  });
+
+  /* ---- review ---- */
+  function filledCount(sec){
+    var names = {}, filled = {};
+    sec.querySelectorAll('input,textarea,select').forEach(function(el){
+      if (!el.name || el.type === 'hidden' && !el.closest('[data-multi]')) return;
+      if (el.closest('[hidden]')) return;
+      names[el.name] = true;
+      if ((el.type === 'radio' || el.type === 'checkbox') ? el.checked : (el.type === 'file' ? el.files.length : el.value.trim())) filled[el.name] = true;
+    });
+    return [Object.keys(filled).length, Object.keys(names).length];
+  }
+  function buildReview(){
+    var box = document.getElementById('review'); box.innerHTML = '';
+    steps.slice(0, -1).forEach(function(sec, i){
+      var c = filledCount(sec);
+      var row = document.createElement('div'); row.className = 'rv';
+      var label = c[0] === 0 ? 'Not answered' : c[0] + ' of ' + c[1] + ' answered';
+      row.innerHTML = '<div><div class="n"></div><div class="c' + (c[0] ? ' done' : '') + '">' + label + '</div></div><button type="button" class="linkbtn">Edit</button>';
+      row.querySelector('.n').textContent = (i + 1) + '. ' + sec.getAttribute('data-title');
+      row.querySelector('button').addEventListener('click', function(){ go(i); });
+      box.appendChild(row);
+    });
+  }
+
+  /* ---- navigation ---- */
+  function go(i){
+    cur = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach(function(s, k){ s.classList.toggle('active', k === cur); });
+    var last = cur === steps.length - 1;
+    backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    nextBtn.hidden = last; submitBtn.hidden = !last;
+    document.getElementById('stepTitle').textContent = steps[cur].getAttribute('data-title');
+    document.getElementById('stepCount').textContent = 'Step ' + (cur + 1) + ' of ' + steps.length;
+    var pct = Math.round(cur / (steps.length - 1) * 100);
+    document.getElementById('barFill').style.width = pct + '%';
+    document.querySelector('[role=progressbar]').setAttribute('aria-valuenow', pct);
+    if (last) buildReview();
+    document.querySelector('.card').scrollIntoView({block:'start'});
+    var h = steps[cur].querySelector('h2'); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true});
+    save();
+  }
+  nextBtn.addEventListener('click', function(){ if (validStep(cur)) go(cur + 1); });
+  backBtn.addEventListener('click', function(){ go(cur - 1); });
+  form.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type !== 'submit') {
+      e.preventDefault(); if (cur < steps.length - 1) nextBtn.click();
+    }
+  });
+
+  /* ---- autosave ---- */
+  var t;
+  function save(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      var data = { step: cur, users: userRows.children.length, v: {} };
+      form.querySelectorAll('input,textarea,select').forEach(function(el){
+        if (!el.name || el.name.charAt(0) === '_' || el.type === 'file' || el.type === 'hidden') return;
+        if (el.type === 'radio') { if (el.checked) data.v[el.name] = el.value; }
+        else data.v[el.name] = el.value;
+      });
+      var checks = {};
+      document.querySelectorAll('[data-multi]').forEach(function(fs){
+        checks[fs.getAttribute('data-multi')] = Array.prototype.slice.call(fs.querySelectorAll('input:checked')).map(function(c){return c.value});
+      });
+      data.c = checks;
+      try { localStorage.setItem(KEY, JSON.stringify(data)); document.getElementById('savedNote').textContent = 'Progress saved'; } catch(e){}
+    }, 300);
+  }
+  form.addEventListener('input', save);
+
+  function restore(){
+    var data;
+    try { data = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ data = null; }
+    if (!data) return 0;
+    for (var i = 0; i < (data.users || 0); i++) addUser(false);
+    form.querySelectorAll('input,textarea,select').forEach(function(el){
+      if (!el.name || !(el.name in (data.v || {}))) return;
+      if (el.type === 'radio') el.checked = data.v[el.name] === el.value;
+      else if (el.type !== 'file' && el.type !== 'hidden') el.value = data.v[el.name];
+    });
+    document.querySelectorAll('[data-multi]').forEach(function(fs){
+      var vals = (data.c || {})[fs.getAttribute('data-multi')] || [];
+      fs.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.checked = vals.indexOf(c.value) > -1; });
+      fs._sync();
+    });
+    return data.step || 0;
+  }
+
+  /* ---- submit ---- */
+  form.addEventListener('submit', function(e){
+    for (var i = 0; i < steps.length; i++) {
+      if (!validStep(i)) { e.preventDefault(); go(i); validStep(i); return; }
+    }
+    document.querySelectorAll('[data-multi]').forEach(function(fs){ fs._sync(); });
+    if (/^https?:/.test(location.protocol)) document.getElementById('nextUrl').value = location.href.split('?')[0].split('#')[0] + '?sent=1';
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+  });
+
+  var start = restore();
+  applyConditions();
+  go(start);
+  document.getElementById('savedNote').textContent = '';
+})();
+</script>
+</body>
+</html>
