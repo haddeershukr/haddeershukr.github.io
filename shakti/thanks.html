@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Answers received · Enquiry &amp; Sales Platform</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--green-900:#0B2E24;--green-800:#0E3B2E;--green-600:#1F6B4F;--green-100:#E6F1EC;--ink:#14201B;--muted:#4F5D57;--line:#DCE3DF;--bg:#F6F7F4;--orange:#F59E0B}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2{font-family:Sora,Inter,sans-serif;line-height:1.2;margin:0}
+  .top{background:var(--green-800);color:#fff}
+  .top-inner{max-width:640px;margin:0 auto;padding:40px 20px 88px;text-align:center}
+  .tick{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.1);border:2px solid #FCD34D;color:#FCD34D;display:grid;place-items:center;font-size:34px;margin:0 auto 18px}
+  .top h1{font-size:clamp(26px,5vw,34px)}
+  .top p{color:#D5E3DC;margin:10px auto 0;max-width:460px}
+  .card{max-width:640px;margin:-56px auto 40px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 30px rgba(11,46,36,.07);padding:28px 24px}
+  .card h2{font-size:19px;margin-bottom:18px}
+  ol{list-style:none;margin:0;padding:0;counter-reset:s}
+  li{counter-increment:s;display:grid;grid-template-columns:36px 1fr;gap:14px;padding:0 0 20px;position:relative}
+  li:not(:last-child)::after{content:"";position:absolute;left:17px;top:38px;bottom:2px;width:2px;background:var(--green-100)}
+  li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--green-100);color:var(--green-800);font-weight:600;display:grid;place-items:center}
+  li.done::before{content:"✓";background:var(--green-600);color:#fff}
+  li b{display:block;font-weight:600}
+  li span{color:var(--muted);font-size:15px}
+  .tip{background:#F2F8F5;border:1px solid var(--green-100);border-radius:12px;padding:14px 16px;font-size:15px;color:var(--muted);margin-top:4px}
+  .tip a{color:var(--green-600);font-weight:600}
+  .again{display:block;text-align:center;margin-top:20px;font-size:14px;color:var(--muted)}
+  .again a{color:var(--green-600)}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="tick" aria-hidden="true">✓</div>
+    <h1>Thank you, your answers are in</h1>
+    <p>Everything you shared is now with us. You can safely close this page.</p>
+  </div>
+</header>
+<main class="card">
+  <h2>What happens next</h2>
+  <ol>
+    <li class="done"><div><b>Answers received</b><span>Your questionnaire has been sent successfully.</span></div></li>
+    <li><div><b>We review your answers</b><span>If anything needs clarifying, we'll contact you by email or WhatsApp.</span></div></li>
+    <li><div><b>You receive the project plan</b><span>Scope, timeline and cost, based on your answers.</span></div></li>
+  </ol>
+  <div class="tip">Still need to send your logo, product list or photos? Email them to <a href="mailto:haddeershukr@gmail.com">haddeershukr@gmail.com</a> whenever they're ready.</div>
+  <a class="again" href="./">Need to change an answer? <span style="text-decoration:underline">Fill in the questionnaire again</span></a>
+</main>
+<footer>Your answers are used only to plan this project.</footer>
+</body>
+</html>

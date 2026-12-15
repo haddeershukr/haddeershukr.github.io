@@ -892,8 +892,7 @@
       var ok = res.ok && String(res.j.success) === 'true';
       if (!ok) throw new Error(res.j.message || 'Server error');
       try { localStorage.removeItem(KEY); } catch(e){}
-      document.body.classList.add('sent');
-      window.scrollTo(0, 0);
+      location.replace('thanks.html');
     }).catch(function(err){
       clearTimeout(timer);
       submitBtn.disabled = false; submitBtn.textContent = 'Try again';
