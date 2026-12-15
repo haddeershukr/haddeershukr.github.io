@@ -196,6 +196,18 @@
             <input id="f-phone" type="tel" name="1.4 Phone / WhatsApp" autocomplete="tel" inputmode="tel" placeholder="+971 …">
           </div>
         </div>
+        <fieldset class="field">
+          <legend>Who approves designs and decisions on this project?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="1.5 Decision maker" value="Me">Me</label>
+            <label class="chip"><input type="radio" name="1.5 Decision maker" value="Me with a manager / partner">Me, with a manager or partner</label>
+            <label class="chip"><input type="radio" name="1.5 Decision maker" value="Someone else">Someone else</label>
+          </div>
+        </fieldset>
+        <div class="field" data-show-if="1.5 Decision maker" data-show-values="Me with a manager / partner|Someone else">
+          <label for="f-approver">Their name and role <span class="opt">(optional)</span></label>
+          <input id="f-approver" type="text" name="1.6 Approver" placeholder="e.g. General Manager">
+        </div>
       </section>
 
       <!-- STEP 2 -->
@@ -235,21 +247,63 @@
           </div>
         </fieldset>
 
+        <fieldset class="field" data-multi="2.5 Product types in catalogue">
+          <legend>Which product types should the catalogue include? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="Rice and grains">Rice &amp; grains</label>
+            <label class="chip"><input type="checkbox" value="Spices">Spices</label>
+            <label class="chip"><input type="checkbox" value="Pulses">Pulses</label>
+            <label class="chip"><input type="checkbox" value="Oil seeds">Oil seeds</label>
+            <label class="chip"><input type="checkbox" value="Dry fruits and nuts">Dry fruits &amp; nuts</label>
+            <label class="chip"><input type="checkbox" value="Fresh fruits">Fresh fruits</label>
+            <label class="chip"><input type="checkbox" value="Fresh vegetables">Fresh vegetables</label>
+            <label class="chip"><input type="checkbox" value="Frozen products">Frozen products</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field" data-multi="2.6 How enquiries are handled today">
+          <legend>How do you receive and track enquiries today? <span class="opt">(select all that apply)</span></legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" value="WhatsApp">WhatsApp</label>
+            <label class="chip"><input type="checkbox" value="Email">Email</label>
+            <label class="chip"><input type="checkbox" value="Phone calls">Phone calls</label>
+            <label class="chip"><input type="checkbox" value="Website form">Website form</label>
+            <label class="chip"><input type="checkbox" value="Excel / Google Sheets">Excel / Google Sheets</label>
+            <label class="chip"><input type="checkbox" value="Agents / brokers">Agents / brokers</label>
+            <label class="chip"><input type="checkbox" value="Trade fairs">Trade fairs</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-pain">What's the most frustrating part of handling enquiries today? <span class="opt">(optional)</span></label>
+          <span class="hint">This is the problem the platform should solve first.</span>
+          <textarea id="f-pain" name="2.7 Biggest frustration today" placeholder="e.g. enquiries get lost in WhatsApp, follow-ups are forgotten, no idea which rep is handling what…"></textarea>
+        </div>
+
         <fieldset class="field">
-          <legend>The design mockup shows rice, spices, pulses, oil seeds and dry fruits. Your website shows fresh fruits and vegetables. Which products should the catalogue show?</legend>
-          <div class="chips stack">
-            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Dry products as in the mockup">Dry products, as in the mockup</label>
-            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Fresh fruits and vegetables">Fresh fruits &amp; vegetables, as on the website</label>
-            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Both">Both</label>
-            <label class="chip"><input type="radio" name="2.5 Catalogue products" value="Not sure">Not sure yet</label>
+          <legend>About how many enquiries do you receive per month?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="2.8 Enquiries per month" value="Under 10">Under 10</label>
+            <label class="chip"><input type="radio" name="2.8 Enquiries per month" value="10–50">10–50</label>
+            <label class="chip"><input type="radio" name="2.8 Enquiries per month" value="50–200">50–200</label>
+            <label class="chip"><input type="radio" name="2.8 Enquiries per month" value="200+">200+</label>
+            <label class="chip"><input type="radio" name="2.8 Enquiries per month" value="Not sure">Not sure</label>
           </div>
         </fieldset>
       </section>
 
       <!-- STEP 3 -->
-      <section class="step" data-title="Product catalogue">
-        <h2>Product catalogue</h2>
-        <p class="lead">How products appear to your buyers.</p>
+      <section class="step" data-title="Catalogue &amp; design">
+        <h2>Catalogue &amp; design</h2>
+        <p class="lead">How the platform looks and how products appear to your buyers.</p>
+
+        <fieldset class="field">
+          <legend>The screen designs you shared are…</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="3.0 Shared screen designs" value="Approved: build them as they are"><span>Approved<small>Build them as they are</small></span></label>
+            <label class="chip"><input type="radio" name="3.0 Shared screen designs" value="A starting point: open to UX improvements"><span>A starting point<small>Open to UX improvements</small></span></label>
+            <label class="chip"><input type="radio" name="3.0 Shared screen designs" value="Just an idea: design it fresh"><span>Just an idea<small>Happy with a fresh design</small></span></label>
+          </div>
+        </fieldset>
 
         <fieldset class="field">
           <legend>About how many products will the catalogue have?</legend>
@@ -291,6 +345,15 @@
         </fieldset>
 
         <fieldset class="field">
+          <legend>Is there a minimum order per product?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="3.4a Minimum order" value="Same for all products"><span>Yes, the same for all products<small>e.g. 1 × 20 FT container</small></span></label>
+            <label class="chip"><input type="radio" name="3.4a Minimum order" value="Differs per product"><span>Yes, it differs per product</span></label>
+            <label class="chip"><input type="radio" name="3.4a Minimum order" value="No minimum"><span>No minimum</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
           <legend>Do any products need refrigerated (reefer) containers?</legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="3.5 Reefer needed" value="Yes">Yes</label>
@@ -313,6 +376,24 @@
       <section class="step" data-title="Enquiry form">
         <h2>The buyer enquiry form</h2>
         <p class="lead">What buyers fill in when they ask for a product.</p>
+
+        <fieldset class="field">
+          <legend>Can a buyer ask about several products in one enquiry?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="4.0a Products per enquiry" value="One product per enquiry"><span>One product per enquiry<small>Simplest for buyers and your team</small></span></label>
+            <label class="chip"><input type="radio" name="4.0a Products per enquiry" value="Several products in one enquiry"><span>Several products in one enquiry<small>Buyers add products to a list, then send once</small></span></label>
+            <label class="chip"><input type="radio" name="4.0a Products per enquiry" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Should buyers have an account to log in and track their enquiries?</legend>
+          <div class="chips stack">
+            <label class="chip"><input type="radio" name="4.0b Buyer accounts" value="No: reference number by email is enough"><span>No, a reference number by email is enough<small>Faster to launch; buyers never need a password</small></span></label>
+            <label class="chip"><input type="radio" name="4.0b Buyer accounts" value="Yes: login to track status and upload documents later"><span>Yes, with a login<small>Buyers track status and upload documents later</small></span></label>
+            <label class="chip"><input type="radio" name="4.0b Buyer accounts" value="Not sure"><span>Not sure</span></label>
+          </div>
+        </fieldset>
 
         <div class="field">
           <span style="display:block;font-weight:600;margin-bottom:8px">For each document, should buyers have to upload it?</span>
@@ -459,14 +540,6 @@
           </div>
         </fieldset>
 
-        <fieldset class="field">
-          <legend>Who can see the documents buyers upload?</legend>
-          <div class="chips stack">
-            <label class="chip"><input type="radio" name="6.7 Document access" value="Admins only"><span>Admins only</span></label>
-            <label class="chip"><input type="radio" name="6.7 Document access" value="Admins and the assigned rep"><span>Admins + the rep assigned to that enquiry</span></label>
-            <label class="chip"><input type="radio" name="6.7 Document access" value="All sales team"><span>The whole sales team</span></label>
-          </div>
-        </fieldset>
       </section>
 
       <!-- STEP 7 -->
@@ -498,15 +571,10 @@
           </div>
         </fieldset>
 
-        <div class="grid2">
-          <div class="field">
-            <label for="f-dns">Who manages your domain / website?</label>
-            <input id="f-dns" type="text" name="7.4 Domain contact" placeholder="Name and email or phone">
-          </div>
-          <div class="field">
-            <label for="f-host">Where is the domain registered? <span class="opt">(if known)</span></label>
-            <input id="f-host" type="text" name="7.5 Domain provider" placeholder="e.g. GoDaddy, Hostinger">
-          </div>
+        <div class="field">
+          <label for="f-dns">Who manages your domain and website? <span class="opt">(optional)</span></label>
+          <input id="f-dns" type="text" name="7.4 Domain contact" placeholder="Name and phone or email, and the provider if known (e.g. GoDaddy)">
+        </div>
         </div>
       </section>
 
@@ -546,10 +614,6 @@
           </div>
         </fieldset>
 
-        <div class="field">
-          <label for="f-train">How many people need training?</label>
-          <input id="f-train" type="number" name="8.5 People to train" min="0" inputmode="numeric" placeholder="e.g. 4" style="max-width:200px">
-        </div>
       </section>
 
       <!-- STEP 9 -->
@@ -670,7 +734,8 @@
   function applyConditions(){
     document.querySelectorAll('[data-show-if]').forEach(function(el){
       var vals = el.getAttribute('data-show-values').split('|');
-      el.hidden = vals.indexOf(direction()) === -1;
+      var r = form.querySelector('input[name="' + el.getAttribute('data-show-if') + '"]:checked');
+      el.hidden = vals.indexOf(r ? r.value : '') === -1;
     });
     var exportOnly = direction() === 'Export only';
     document.getElementById('importSkip').hidden = !exportOnly;
